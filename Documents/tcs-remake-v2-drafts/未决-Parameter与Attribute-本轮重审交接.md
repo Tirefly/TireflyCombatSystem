@@ -14,10 +14,12 @@
 
 > **2026-11-26 第四次回写（Attribute 落文）**：经用户授权（问答卡 attr-formal-outline），Attribute 正式文档落文于 [Attribute](<../tcs-remake-v2/04-领域/Attribute.md>)，同步 INDEX、修订 03-词汇与命名 §1。**Attribute 现行契约以正式文档为准**；本文件 §3 的 Attribute 条目转为裁决历史与出处，正式文档速查表按 C 编号回指。正文 ⚠️ 的族外条目见 §5.5。Parameter 部分不变。
 
+> **2026-12-08 第五次回写（Parameter 落文）**：经用户授权（问答卡 `param-writeback-authorization`），Parameter 经 P1–P6 全部裁决后正式落文于 [Parameter](<../tcs-remake-v2/04-领域/Parameter.md>)，同步 INDEX、03-词汇与命名、Attribute §6.3/§6.4/待决表与未决-核心基线 §1。**Parameter 与 Attribute 现行契约均以各自正式文档为准**；P1–P6 裁决出处与重开条件记于本文件 §5.6。
+
 ## 0. 接手摘要与记录使用方式
 
 - **当前目标**：分别形成自洽的 Parameter / Attribute 正式领域契约，避免一个域成立必须反复修改另一个域内部机制。不进入代码实现。
-- **当前位置**：两域责任、最小求值契约和 Attribute 主体已逐项裁定大量内容；**Parameter 后续机制暂停。Attribute 的 U1–U4 已在恢复会话收口（C89–C104），并已转正为正式文档（第四次回写），现行契约以正式文档为准；落文后残留的 AR1–AR7 已于 2026-11-28 全部裁决并写入正文，出处见 §5.5。**
+- **当前位置**：**Attribute 与 Parameter 两域均已完成逐项裁决并正式落文**（现行契约分别以 [Attribute](<../tcs-remake-v2/04-领域/Attribute.md>) 与 [Parameter](<../tcs-remake-v2/04-领域/Parameter.md>) 为唯一来源；AR1–AR7 见 §5.5，P1–P6 见 §5.6）。本文件转为裁决历史追溯与两项 Parameter 重开条件的族外登记处。
 - **已确认记录**：§3 保留 C6–C109 共 104 项（C6–C88 为首个会话，C89–C109 为恢复会话，见 §3.11、§3.12）。C 是本轮裁决定位号，不是类型名或新架构编号；C1–C5 等初始流程约束集中于 §1，不能将编号从 C6 开始误读为遗漏领域裁决。
 - **读取顺序**：先 §1–§2，完整读 §3，再读 §4 覆盖表、§5 未决与暂停、§6 恢复步骤。不能只读摘要后恢复讨论。
 - **状态词**：“已确认”指本轮用户已经裁定的内容；“未裁”指不能据本记录推定的内容；“建议”只是后续推进建议。某项原先未裁的部分若后来有裁决，以本轮明确覆盖关系为准，不因旧条目保留“未裁”就再次重开。
@@ -31,7 +33,7 @@
 1. 当前用户明确要求优先，其次遵循用户级和项目级规范。发生实质冲突先引用条款和影响，请用户裁决，不静默挑选一方。
 2. 正式定位判据、词汇和**当前正式核心基线**继续有效。Q1–Q22 中 Q5 已被 Q7 取代，其余有效；本轮已逐项复核。§2 的摘记仅便于恢复，完整条款仍以正式基线为准。
 3. 本记录保存本轮已确认领域结论；它不因为位于族外而把这些结论降为随意建议，但也不因此成为完整正式领域规范或实现授权。
-4. [Parameter 正式入口](<../tcs-remake-v2/04-领域/Parameter.md>)仍是占位；[Attribute 正式入口](<../tcs-remake-v2/04-领域/Attribute.md>)已于第四次回写转正，Attribute 以它为准。Parameter 占位里的“尚未开始裁决”是文件未同步的状态，不能据此否认本轮已确认结论。
+4. [Attribute 正式入口](<../tcs-remake-v2/04-领域/Attribute.md>)（第四次回写）与 [Parameter 正式入口](<../tcs-remake-v2/04-领域/Parameter.md>)（第五次回写）均已转正，两域现行契约均以各自正式文档为准。
 5. 历史领域方案全部重新开放，不自动继承历史 R1–R22、N 清单、Born/State 等类型或“已裁”“不许重开”标记。需要重新采用的历史结论须用当前理由另获确认。**禁止通过阅读或引用两份旧领域草稿恢复本轮设计。**
 6. 正式跨基线时序示例只说明基线接线，不自动规定 Parameter / Attribute 的字段、API、存储或维护算法。
 7. 记忆仅辅助：旧 Parameter 断点 MEM-20261118-03 不续跑；MEM-20261125-03 末尾“收束”说明核心基线已结束，其早期未提交状态已过时。MEM-20261117-01 仅可辅助“旧实现识别问题而不决定新形状”的方法，不批量注入无关记忆。新会话无需靠这些记忆才能恢复本记录。
@@ -422,7 +424,7 @@
 
 ~~建议恢复首题：U1。~~ 已在恢复会话完成。整体审核（C103/C104）后的判断是：Attribute 具备正式落文条件；U1–U4 没有剩余未裁项；与正式核心基线没有冲突；Parameter 暂停不阻塞 Attribute（跨域只锁 C11/C14/C87）。此后恢复会话按用户要求补裁派生结构（C105）与命名（C106–C109），并经授权完成正式落文、03 §1 修订与 INDEX 同步（第四次回写）。
 
-### 5.2 Parameter 明确暂停的位置
+### 5.2 Parameter 明确暂停的位置（2026-12-08 已全部收口，见 §5.6）
 
 - C7–C12、C16、C44 继续有效，不能从旧断点恢复。
 - 下一未裁主问题是：**选定时点求值后的结果由谁持有，跨调用/跨运行如何组织。** 消费者运行态持有与 Parameter 专门存储都只讨论过，未裁。
@@ -459,7 +461,25 @@ AR1–AR7 已于 2026-11-28 逐项裁决，裁决内容写入正式 [Attribute](
 | AR6 | 跨实体的通知顺序 | 一个最外层修改调用对应一条先进先出队列：任何实体的重入修改都入队，按产生先后逐轮发送；每次成功修改调用产生一轮，不合并（同 C100 的否决理由）；同一实体排队两次即两轮；队列清空后最外层调用才返回 | question-11 | §7.3 |
 | AR7 | 运行中替换属性定义 | 属性的 Def 在该实体上终身固定；唤醒时传入不同 Def 一律整组拒绝（无副作用、不发通知，同 §5.3 失败语义）。改派生关系用新 Tag 加属性分层（C105），或用动态贡献加 `UpdateAttrMods` | question-10 | §5.3、§7.6、§8.1 |
 
-正式 Attribute 中剩余的 ⚠️ 只有两处，均不属 AR1–AR7：§7.2 的跨域事件 Tag 公约（指向 [未决-核心基线](<未决-核心基线.md>) §9）与 §6.3 的结果持有（本文件 §5.2，属 Parameter 暂停项）。
+正式 Attribute 中剩余的 ⚠️ 现只余 1 处：§7.2 的跨域事件 Tag 公约（指向 [未决-核心基线](<未决-核心基线.md>) §9）。原 §6.3 的结果持有已由 Parameter P1 收口。
+
+### 5.6 Parameter 域逐项裁决（P1–P6）与重开条件（2026-12-08）
+
+P1–P6 已于 2026-12-08 逐项裁决并写入正式 [Parameter](<../tcs-remake-v2/04-领域/Parameter.md>) 正文；本节只记裁决出处与重开条件，不另作契约。
+
+| 编号 | 议题 | 裁决要点 | 问答卡出处 | 正式文档位置 |
+|---|---|---|---|---|
+| P1 | C44 指定时点求值结果的持有归属 | 选定方案 A（消费者运行态自持）：Parameter 只返回单次求值结果，定值结果由消费者字段自持、随消费者销毁，不建池不发句柄；同步收口 Attribute §6.3 与未决-核心基线 §1 参数快照条目 | `param-p1-result-ownership-decide` | §0.2、§3、§6 |
+| P2 | 可独立修正目标的作用域与托管归属 | 选定方案 A（经飞书核对 LAC 敖烈 101005 与【西行取经】201001 实证）：仅托管实体级 `(Entity, ParameterTag)` + 求值支持执行上下文透传临时修正；机制分支改造归 Skill/State 域 | `param-p2-scope-ownership-decide` | §0.2、§1.2 |
+| P3 | 持久化参数贡献的操作契约与生命周期 | 选定方案 A（对齐 Attribute §4.3 成组撤销锚点）：`ApplyParamMods` / `RemoveParamMods` / `UpdateParamMods` 按单实体 `FTcsSourceHandle` 成组操作；仅要求实体存活无需预建槽；同形 Update 保留 `OrderSeq`；实体销毁同步清除，旧锚点 Remove 按未命中处理 | `param-p3-contribution-lifecycle-decide` | §4.1–§4.3 |
+| P4 | Parameter 值描述形态与求值契约 | 选定方案 A：内置（常量 / 多术语线性 / 曲线）+ 受控自定义扩展口（遵守 C11/C12，不造文本表达式，不与 Attribute 派生共用类型）；跨实体按次读取；单次求值单一失败读数；覆盖不遮蔽失败；本轮暂禁嵌套引用其他 Parameter | `param-p4-value-desc-decide` | §2.1–§2.2 |
+| P5 | 可观察行为（明细、通知、编辑期校验） | 5A 提供按需值明细 `EvaluateParamDetail`（同内核逐位一致、不缓存不列来源）；5B 本轮不提供 Parameter 变更通知；5C 并入 TCS 统一 EditorSubsystem + `FDataValidationContext`（单 Def + 跨资产 `AttributeTag` 存在性检查 + 运行期守卫） | `param-p5-observable-behavior-decide` | §5.1–§5.3 |
+| P6 | 持有者形态、核心符号命名与 §5.3 收口 | 6A 独立 `UTcsParameterSubsystem`（`UWorldSubsystem`，不要求拆分代码模块）；6B 定稿 `UTcsParamModDef` / `FTcsParamModInstance` / `FTcsParamValueDesc` 与 `Apply/Remove/UpdateParamMods`、`EvaluateParam/EvaluateParamDetail`；6C 不新增 `TTcsInstancePool` 句柄，§5.3 实现选项交实现阶段 | `param-p6-holder-and-naming-decide`、`param-p6b-naming-confirm` | §1.3、§6 |
+
+**Parameter 域族外登记的重开条件（不阻塞落文）**：
+
+1. **次级作用域 ⚠️**（正文 §1.2）：当前仅实体级 `(Entity, ParameterTag)` + 调用期临时修正。若后续 Skill / State 域落文时出现“同一实体同时存在多个同名实时实例，且外部必须精准只修正其中某一个实例的同一 `ParameterTag`”的真实消费者，再重开评估次级作用域与销毁配对清理。
+2. **同 Def 内嵌套引用 ⚠️**（正文 §2.1）：当前暂禁 `FTcsParamValueDesc` 嵌套引用其他 `ParameterTag`。若后续真实技能/Buff Def 或测试证明同 Def 内确需参数间嵌套引用，再重开并补单 Def 拓扑检环；若证实不需要则保持禁止。
 
 ## 6. 新会话准确恢复步骤
 
@@ -517,4 +537,10 @@ AR1–AR7 已于 2026-11-28 逐项裁决，裁决内容写入正式 [Attribute](
 
 - 授权：问答卡 attr-formal-outline（大纲 approve；正文不标 C 编号，只在速查表映射；⚠️ 族外条目放本文件 §5.5；四个文件全部）。
 - 范围：[Attribute](<../tcs-remake-v2/04-领域/Attribute.md>) 占位转正为全文；[INDEX](<../tcs-remake-v2/INDEX.md>) §1 结构树、§3 审核表、领域层说明、§4 下一步表；[03-词汇与命名](<../tcs-remake-v2/03-词汇与命名.md>) §1；本文件开头说明、§0、§1.1 第 4 条、§5.1 收口段、新增 §5.5、§6.3、本节。未改核心基线、Parameter 占位、源码或其他文件。
+- 静态检查结果见本次会话回复；未暂存、未 commit、未 push。
+
+### 7.4 第五次回写核验（2026-12-08，Parameter 落文）
+
+- 授权：问答卡 `param-writeback-authorization`（`full_writeback`，授权全套 6 个文件落文与同步回写，不 commit / 不 push）。
+- 范围：[Parameter](<../tcs-remake-v2/04-领域/Parameter.md>) 占位转正为全文；[INDEX](<../tcs-remake-v2/INDEX.md>) §1、§3、§4；[03-词汇与命名](<../tcs-remake-v2/03-词汇与命名.md>) §1、§2；[Attribute](<../tcs-remake-v2/04-领域/Attribute.md>) §6.3、§6.4、文末待决表；本文件开头说明、§0、§1.1 第 4 条、§5.2 标题、§5.5 尾注、新增 §5.6 与本节；[未决-核心基线](<未决-核心基线.md>) §1 参数两行收口。未改核心基线正式文档、源码、LAC 根仓改动或 `Tools/VFXStudio`。
 - 静态检查结果见本次会话回复；未暂存、未 commit、未 push。
